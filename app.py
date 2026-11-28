@@ -11,7 +11,7 @@ st.set_page_config(page_title="Klasifikasi Daun PlantVillage",page_icon="🌿",l
 st.markdown("""<style>
 .stApp{background:linear-gradient(180deg,#eff8f0 0%,#fff 48%);}
 h1,h2,h3{color:#176b3a;}
-div.stButton>button{background:#21834b;color:black;border:0;border-radius:9px;}
+div.stButton>button{background:#21834b;color:white;border:0;border-radius:9px;}
 </style>""",unsafe_allow_html=True)
 
 @st.cache_resource
