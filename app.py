@@ -8,11 +8,80 @@ from PIL import Image, UnidentifiedImageError
 ROOT=Path(__file__).resolve().parent
 MODEL=ROOT/"model_daun.keras"; LABELS=ROOT/"labels.json"
 st.set_page_config(page_title="Klasifikasi Daun PlantVillage",page_icon="🌿",layout="centered")
-st.markdown("""<style>
-.stApp{background:linear-gradient(180deg,#eff8f0 0%,#fff 48%);}
-h1,h2,h3{color:#176b3a;}
-div.stButton>button{background:#21834b;color:white;border:0;border-radius:9px;}
-</style>""",unsafe_allow_html=True)
+
+st.markdown("""
+<style>
+/* Latar belakang aplikasi */
+.stApp {
+    background: linear-gradient(180deg, #eaf5ec 0%, #ffffff 55%);
+}
+
+/* Warna teks utama */
+.stApp,
+.stApp p,
+.stApp label,
+.stApp span,
+.stMarkdown,
+.stMarkdown p,
+[data-testid="stCaptionContainer"] {
+    color: #26352b !important;
+}
+
+/* Judul */
+h1, h2, h3 {
+    color: #176b3a !important;
+    font-weight: 700 !important;
+}
+
+/* Teks peringatan */
+[data-testid="stAlert"] {
+    background-color: #fff4cc !important;
+    border: 1px solid #e6c65c !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] span {
+    color: #594500 !important;
+}
+
+/* Tombol */
+div.stButton > button {
+    background-color: #21834b !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 9px;
+    font-weight: bold;
+    padding: 10px 20px;
+}
+
+div.stButton > button:hover {
+    background-color: #176b3a !important;
+    color: white !important;
+}
+
+/* Area upload gambar */
+[data-testid="stFileUploader"] {
+    background-color: #f1f8f2 !important;
+    border: 1px dashed #4b9563 !important;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+[data-testid="stFileUploader"] p,
+[data-testid="stFileUploader"] span,
+[data-testid="stFileUploader"] label {
+    color: #26352b !important;
+}
+
+/* Hasil prediksi */
+[data-testid="stMetricValue"] {
+    color: #176b3a !important;
+    font-weight: bold;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 
 @st.cache_resource
 def load_model_and_labels():
